@@ -1,0 +1,82 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Admin Dashboard — {{ site.business_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="admin-header">
+  <h1>Dashboard</h1>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <span class="stat-label">Revenue (paid)</span>
+    <span class="stat-value">{{ stats.revenue_cents | price }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Total Orders</span>
+    <span class="stat-value">{{ stats.total_orders }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Pending</span>
+    <span class="stat-value">{{ stats.pending_orders }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Preparing</span>
+    <span class="stat-value">{{ stats.preparing_orders }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Out for Delivery</span>
+    <span class="stat-value">{{ stats.out_for_delivery }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Delivered</span>
+    <span class="stat-value">{{ stats.delivered_orders }}</span>
+  </div>
+</div>
+
+<div class="admin-two-col">
+  <div class="admin-panel">
+    <h2>Recent Orders</h2>
+    <table class="admin-table">
+      <thead>
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for order in recent_orders %}
+        <tr onclick="window.location='{{ url_for('admin_order_detail', order_id=order.id) }}'">
+          <td>{{ order.order_number }}</td>
+          <td>{{ order.customer_name }}</td>
+          <td>{{ order.subtotal_cents | price }}</td>
+          <td><span class="badge badge-{{ order.payment_status }}">{{ order.payment_status }}</span></td>
+          <td><span class="badge badge-{{ order.status }}">{{ status_labels.get(order.status, order.status) }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No orders yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{{ url_for('admin_orders') }}" class="btn btn-ghost btn-small">View All Orders →</a>
+  </div>
+
+  <div class="admin-panel">
+    <h2>Notifications</h2>
+    <div class="notification-list">
+      {% for n in notifications %}
+      <div class="notification-item {{ '' if n.is_read else 'unread' }}">
+        <p>{{ n.message }}</p>
+        <div class="notification-meta">
+          <span class="muted">{{ n.created_at }}</span>
+          {% if not n.is_read %}
+          <form action="{{ url_for('admin_mark_notification_read', notif_id=n.id) }}" method="post">
+            <button type="submit" class="btn btn-small btn-ghost">Mark read</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+      {% else %}
+      <p class="muted">No notifications yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

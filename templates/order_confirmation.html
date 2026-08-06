@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmed — {{ site.business_name }}{% endblock %}
+{% block content %}
+
+<section class="section">
+  <div class="container confirmation-page">
+    <div class="confirmation-card">
+      <div class="confirmation-icon">✅</div>
+      <h1>Thank you, {{ order.customer_name.split(' ')[0] }}!</h1>
+      <p class="muted">Your order has been received.</p>
+
+      <div class="confirmation-details">
+        <div class="confirmation-row">
+          <span>Order Number</span>
+          <strong>{{ order.order_number }}</strong>
+        </div>
+        <div class="confirmation-row">
+          <span>Payment Method</span>
+          <strong>{{ 'Zelle' if order.payment_method == 'zelle' else 'Card' }}</strong>
+        </div>
+        <div class="confirmation-row">
+          <span>Payment Status</span>
+          <strong class="badge badge-{{ order.payment_status }}">{{ order.payment_status | capitalize }}</strong>
+        </div>
+        <div class="confirmation-row">
+          <span>Estimated Delivery</span>
+          <strong>{{ order.estimated_delivery_date }}</strong>
+        </div>
+        <div class="confirmation-row">
+          <span>Total</span>
+          <strong>{{ order.subtotal_cents | price }}</strong>
+        </div>
+      </div>
+
+      {% if order.payment_method == 'zelle' and order.payment_status != 'paid' %}
+      <div class="zelle-reminder">
+        <h3>Complete your Zelle payment</h3>
+        <p>Send <strong>{{ order.subtotal_cents | price }}</strong> to:</p>
+        <ul class="zelle-info">
+          {% if site.zelle_name %}<li><strong>Name:</strong> {{ site.zelle_name }}</li>{% endif %}
+          {% if site.zelle_email %}<li><strong>Email:</strong> {{ site.zelle_email }}</li>{% endif %}
+          {% if site.zelle_phone %}<li><strong>Phone:</strong> {{ site.zelle_phone }}</li>{% endif %}
+        </ul>
+        <p class="muted">Use order <strong>{{ order.order_number }}</strong> as the memo so we can match your payment quickly.</p>
+      </div>
+      {% endif %}
+
+      <div class="order-items-list">
+        {% for item in items %}
+        <div class="summary-row">
+          <span>{{ item.quantity }} × {{ item.product_name }}</span>
+          <span>{{ (item.unit_price_cents * item.quantity) | price }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <p class="muted">We'll notify you by email and on our tracking page as your order moves from confirmed to delivered.</p>
+      <div class="confirmation-actions">
+        <a href="{{ url_for('track_order') }}" class="btn btn-primary">Track this Order</a>
+        <a href="{{ url_for('products_page') }}" class="btn btn-ghost">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

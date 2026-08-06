@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — {{ site.business_name }}{% endblock %}
+{% block content %}
+
+<section class="section product-detail">
+  <div class="container product-detail-grid">
+    <div class="product-detail-media">
+      <img src="{{ url_for('static', filename=product.image_filename) }}" alt="{{ product.name }}">
+    </div>
+    <div class="product-detail-info">
+      <a href="{{ url_for('products_page') }}" class="back-link">← Back to Shop</a>
+      <h1>{{ product.name }}</h1>
+      <p class="product-tagline-large">{{ product.tagline }}</p>
+      <p class="price-large">{{ product.price_cents | price }}</p>
+      <p class="product-description">{{ product.description }}</p>
+      <form action="{{ url_for('cart_add', product_id=product.id) }}" method="post" class="add-to-cart-form">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" value="1" min="1" max="20">
+        <button type="submit" class="btn btn-primary btn-large">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

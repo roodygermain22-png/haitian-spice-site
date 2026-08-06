@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Your Cart — {{ site.business_name }}{% endblock %}
+{% block content %}
+
+<section class="section">
+  <div class="container cart-page">
+    <h1>Your Cart</h1>
+
+    {% if items %}
+    <div class="cart-list">
+      {% for item in items %}
+      <div class="cart-row">
+        <img src="{{ url_for('static', filename=item.product.image_filename) }}" alt="{{ item.product.name }}" class="cart-thumb">
+        <div class="cart-row-info">
+          <h3>{{ item.product.name }}</h3>
+          <p class="muted">{{ item.product.price_cents | price }} each</p>
+        </div>
+        <form action="{{ url_for('cart_update', product_id=item.product.id) }}" method="post" class="cart-qty-form">
+          <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="20">
+          <button type="submit" class="btn btn-small btn-ghost">Update</button>
+        </form>
+        <div class="cart-row-total">{{ item.line_total_cents | price }}</div>
+        <form action="{{ url_for('cart_remove', product_id=item.product.id) }}" method="post">
+          <button type="submit" class="btn-icon" aria-label="Remove">✕</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="cart-summary">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong>{{ subtotal | price }}</strong>
+      </div>
+      <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-large full-width">Proceed to Checkout</a>
+      <a href="{{ url_for('products_page') }}" class="btn btn-ghost full-width">Continue Shopping</a>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p>Your cart is empty.</p>
+      <a href="{{ url_for('products_page') }}" class="btn btn-primary">Shop Now</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

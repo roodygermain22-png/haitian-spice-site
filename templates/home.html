@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container hero-inner">
+    <p class="eyebrow">🇭🇹 Real Haitian flavor, jarred with love</p>
+    <h1>Taste home. <span class="text-accent">Taste lakay.</span></h1>
+    <p class="hero-sub">{{ site.about_text }}</p>
+    <div class="hero-cta">
+      <a href="{{ url_for('products_page') }}" class="btn btn-primary">Shop the Collection</a>
+      <a href="#about" class="btn btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<section class="section products-preview">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Products</h2>
+      <p>Small-batch, bold, and unmistakably Haitian.</p>
+    </div>
+    <div class="product-grid">
+      {% for product in products %}
+      <article class="product-card">
+        <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-card-media">
+          <img src="{{ url_for('static', filename=product.image_filename) }}" alt="{{ product.name }}" loading="lazy">
+        </a>
+        <div class="product-card-body">
+          <h3><a href="{{ url_for('product_detail', slug=product.slug) }}">{{ product.name }}</a></h3>
+          <p class="product-tagline">{{ product.tagline }}</p>
+          <div class="product-card-footer">
+            <span class="price">{{ product.price_cents | price }}</span>
+            <form action="{{ url_for('cart_add', product_id=product.id) }}" method="post">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="btn btn-small btn-primary">Add to Cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section about-section" id="about">
+  <div class="container about-inner">
+    <div class="about-text">
+      <p class="eyebrow">Our Story</p>
+      <h2>Made lakay-style, shared with everyone.</h2>
+      <p>{{ site.about_text }}</p>
+      <p>From our kitchen to your table, every jar carries the taste of Haiti — bold epis, fiery pikliz, and unforgettable chanmchanm. No shortcuts, no compromises, just real flavor.</p>
+      <a href="{{ url_for('products_page') }}" class="btn btn-primary">Explore the Shop</a>
+    </div>
+    <div class="about-visual">
+      <div class="about-blob"></div>
+      <span class="about-emoji">🌶️🥬🫙</span>
+    </div>
+  </div>
+</section>
+
+<section class="section how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <h2>How Ordering Works</h2>
+      <p>Simple, fast, and fresh to your door.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Pick your favorites</h3>
+        <p>Browse Epis, Pikliz, and Chanmchanm and add them to your cart.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Pay your way</h3>
+        <p>Checkout securely with a card or send payment directly via Zelle.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>We prep &amp; notify you</h3>
+        <p>We confirm your order and keep you updated every step of the way.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <h3>Delivered to lakay</h3>
+        <p>Track your order any time until it lands right at your door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login — {{ site.business_name }}{% endblock %}
+{% block content %}
+
+<section class="section">
+  <div class="container auth-page">
+    <form method="post" class="auth-form">
+      <h1>Admin Login</h1>
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required autofocus>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      <button type="submit" class="btn btn-primary btn-large full-width">Log In</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Checkout — {{ site.business_name }}{% endblock %}
+{% block content %}
+
+<section class="section">
+  <div class="container checkout-page">
+    <h1>Checkout</h1>
+    <div class="checkout-grid">
+
+      <form method="post" class="checkout-form">
+        <h2>Delivery Details</h2>
+        <label for="customer_name">Full Name</label>
+        <input type="text" id="customer_name" name="customer_name" required>
+
+        <label for="customer_email">Email</label>
+        <input type="email" id="customer_email" name="customer_email" required>
+
+        <label for="customer_phone">Phone</label>
+        <input type="tel" id="customer_phone" name="customer_phone">
+
+        <label for="customer_address">Delivery Address</label>
+        <textarea id="customer_address" name="customer_address" rows="3" required></textarea>
+
+        <h2>Payment Method</h2>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="zelle" checked data-target="zelle-panel">
+            <span>Pay with Zelle</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="card" data-target="card-panel">
+            <span>Pay with Card {% if not stripe_enabled %}(coming soon){% endif %}</span>
+          </label>
+        </div>
+
+        <div id="zelle-panel" class="payment-panel">
+          <p>Send <strong>{{ subtotal | price }}</strong> via Zelle to:</p>
+          <ul class="zelle-info">
+            {% if site.zelle_name %}<li><strong>Name:</strong> {{ site.zelle_name }}</li>{% endif %}
+            {% if site.zelle_email %}<li><strong>Email:</strong> {{ site.zelle_email }}</li>{% endif %}
+            {% if site.zelle_phone %}<li><strong>Phone:</strong> {{ site.zelle_phone }}</li>{% endif %}
+          </ul>
+          <p class="muted">Include your order confirmation email as the memo. We'll confirm your payment and start preparing your order — you'll be notified at every step.</p>
+        </div>
+
+        <div id="card-panel" class="payment-panel" hidden>
+          {% if stripe_enabled %}
+          <p class="muted">You'll be redirected to a secure Stripe checkout page (test mode) to complete your card payment.</p>
+          {% else %}
+          <p class="muted">Card payments aren't configured yet on this site. Please choose Zelle for now.</p>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-large full-width">Place Order — {{ subtotal | price }}</button>
+      </form>
+
+      <aside class="checkout-summary">
+        <h2>Order Summary</h2>
+        {% for item in items %}
+        <div class="summary-row">
+          <span>{{ item.quantity }} × {{ item.product.name }}</span>
+          <span>{{ item.line_total_cents | price }}</span>
+        </div>
+        {% endfor %}
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span>{{ subtotal | price }}</span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

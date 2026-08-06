@@ -1,0 +1,42 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}{{ 'Edit' if product else 'New' }} Product — Admin{% endblock %}
+{% block admin_content %}
+
+<div class="admin-header">
+  <h1>{{ 'Edit' if product else 'New' }} Product</h1>
+</div>
+
+<div class="admin-panel">
+  <form method="post" enctype="multipart/form-data" class="admin-form">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="{{ product.name if product else '' }}" required>
+
+    <label for="tagline">Tagline</label>
+    <input type="text" id="tagline" name="tagline" value="{{ product.tagline if product else '' }}">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4">{{ product.description if product else '' }}</textarea>
+
+    <label for="price">Price (USD)</label>
+    <input type="number" id="price" name="price" step="0.01" min="0"
+           value="{{ '%.2f'|format(product.price_cents / 100) if product else '' }}" required>
+
+    <label for="image">Photo</label>
+    {% if product and product.image_filename %}
+    <img src="{{ url_for('static', filename=product.image_filename) }}" alt="{{ product.name }}" class="admin-thumb-large">
+    {% endif %}
+    <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.gif,.webp,.svg">
+
+    <label class="checkbox-label">
+      <input type="checkbox" name="is_active" {% if not product or product.is_active %}checked{% endif %}>
+      Visible on the shop
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ 'Save Changes' if product else 'Create Product' }}</button>
+      <a href="{{ url_for('admin_products') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

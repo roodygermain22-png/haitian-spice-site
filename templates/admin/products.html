@@ -1,0 +1,36 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Products — Admin{% endblock %}
+{% block admin_content %}
+
+<div class="admin-header">
+  <h1>Products</h1>
+  <a href="{{ url_for('admin_product_new') }}" class="btn btn-primary">+ New Product</a>
+</div>
+
+<div class="admin-panel">
+  <table class="admin-table">
+    <thead>
+      <tr><th>Photo</th><th>Name</th><th>Price</th><th>Active</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        <td><img src="{{ url_for('static', filename=product.image_filename) }}" alt="{{ product.name }}" class="admin-thumb"></td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price_cents | price }}</td>
+        <td>{% if product.is_active %}<span class="badge badge-delivered">Active</span>{% else %}<span class="badge badge-cancelled">Hidden</span>{% endif %}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('admin_product_edit', product_id=product.id) }}" class="btn btn-small btn-ghost">Edit</a>
+          <form action="{{ url_for('admin_product_delete', product_id=product.id) }}" method="post" onsubmit="return confirm('Delete this product?');">
+            <button type="submit" class="btn btn-small btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No products yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Order {{ order.order_number }} — Admin{% endblock %}
+{% block admin_content %}
+
+<div class="admin-header">
+  <h1>Order {{ order.order_number }}</h1>
+  <a href="{{ url_for('admin_orders') }}" class="btn btn-ghost btn-small">← All Orders</a>
+</div>
+
+<div class="admin-two-col">
+  <div class="admin-panel">
+    <h2>Customer</h2>
+    <p><strong>{{ order.customer_name }}</strong></p>
+    <p>{{ order.customer_email }}</p>
+    <p>{{ order.customer_phone }}</p>
+    <p>{{ order.customer_address }}</p>
+
+    <h2>Items</h2>
+    <div class="order-items-list">
+      {% for item in items %}
+      <div class="summary-row">
+        <span>{{ item.quantity }} × {{ item.product_name }}</span>
+        <span>{{ (item.unit_price_cents * item.quantity) | price }}</span>
+      </div>
+      {% endfor %}
+      <div class="summary-row summary-total">
+        <span>Total</span>
+        <span>{{ order.subtotal_cents | price }}</span>
+      </div>
+    </div>
+
+    <h2>Payment</h2>
+    <p>Method: <strong>{{ order.payment_method }}</strong></p>
+    <p>Status: <span class="badge badge-{{ order.payment_status }}">{{ order.payment_status }}</span></p>
+
+    {% if order.payment_method == 'zelle' and order.payment_status != 'paid' %}
+    <form action="{{ url_for('admin_order_mark_paid', order_id=order.id) }}" method="post">
+      <button type="submit" class="btn btn-primary">Mark Zelle Payment as Received</button>
+    </form>
+    {% endif %}
+
+    <div class="payout-note">
+      <h3>Where does this money go?</h3>
+      {% if order.payment_method == 'card' %}
+      <p class="muted">Card payments settle into your Stripe balance and Stripe automatically deposits them to the bank account you connect in your own Stripe Dashboard. Configure payout timing under <a href="https://dashboard.stripe.com/settings/payouts" target="_blank" rel="noopener">Stripe → Settings → Payouts</a>.</p>
+      {% else %}
+      <p class="muted">Zelle payments move directly from the customer's bank to the Zelle-linked email/phone in your Settings — funds land straight in your bank account, no extra step needed.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="admin-panel">
+    <h2>Update Status</h2>
+    <form action="{{ url_for('admin_order_update_status', order_id=order.id) }}" method="post" class="admin-form">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        {% for s in status_flow %}
+        <option value="{{ s }}" {% if order.status == s %}selected{% endif %}>{{ status_labels.get(s, s) }}</option>
+        {% endfor %}
+        <option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+      </select>
+
+      <label for="estimated_delivery_date">Estimated Delivery</label>
+      <input type="text" id="estimated_delivery_date" name="estimated_delivery_date" value="{{ order.estimated_delivery_date }}">
+
+      <label for="note">Note to customer (optional)</label>
+      <textarea id="note" name="note" rows="2" placeholder="e.g. Your order is packed and on its way!"></textarea>
+
+      <button type="submit" class="btn btn-primary">Update &amp; Notify Customer</button>
+    </form>
+
+    <h2>Timeline</h2>
+    <ul class="timeline">
+      {% for h in history %}
+      <li class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div>
+          <strong>{{ status_labels.get(h.status, h.status) }}</strong>
+          <p class="muted">{{ h.created_at }}{% if h.note %} — {{ h.note }}{% endif %}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

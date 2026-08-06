@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Shop — {{ site.business_name }}{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <div class="container">
+    <p class="eyebrow">The Collection</p>
+    <h1>Shop Haitian Spice</h1>
+    <p class="hero-sub">Every jar made small-batch, packed with real Haitian flavor.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="product-grid">
+      {% for product in products %}
+      <article class="product-card">
+        <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-card-media">
+          <img src="{{ url_for('static', filename=product.image_filename) }}" alt="{{ product.name }}" loading="lazy">
+        </a>
+        <div class="product-card-body">
+          <h3><a href="{{ url_for('product_detail', slug=product.slug) }}">{{ product.name }}</a></h3>
+          <p class="product-tagline">{{ product.tagline }}</p>
+          <div class="product-card-footer">
+            <span class="price">{{ product.price_cents | price }}</span>
+            <form action="{{ url_for('cart_add', product_id=product.id) }}" method="post">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="btn btn-small btn-primary">Add to Cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+      {% else %}
+      <p>No products available right now — please check back soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

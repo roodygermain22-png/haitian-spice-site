@@ -1,0 +1,38 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Orders — Admin{% endblock %}
+{% block admin_content %}
+
+<div class="admin-header">
+  <h1>Orders</h1>
+</div>
+
+<div class="filter-tabs">
+  <a href="{{ url_for('admin_orders') }}" class="{{ 'active' if status_filter == 'all' else '' }}">All</a>
+  {% for s in ['pending', 'confirmed', 'preparing', 'out_for_delivery', 'delivered', 'cancelled'] %}
+  <a href="{{ url_for('admin_orders', status=s) }}" class="{{ 'active' if status_filter == s else '' }}">{{ status_labels.get(s, s) }}</a>
+  {% endfor %}
+</div>
+
+<div class="admin-panel">
+  <table class="admin-table">
+    <thead>
+      <tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Placed</th></tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr onclick="window.location='{{ url_for('admin_order_detail', order_id=order.id) }}'">
+        <td>{{ order.order_number }}</td>
+        <td>{{ order.customer_name }}<br><span class="muted">{{ order.customer_email }}</span></td>
+        <td>{{ order.subtotal_cents | price }}</td>
+        <td>{{ order.payment_method }} · <span class="badge badge-{{ order.payment_status }}">{{ order.payment_status }}</span></td>
+        <td><span class="badge badge-{{ order.status }}">{{ status_labels.get(order.status, order.status) }}</span></td>
+        <td class="muted">{{ order.created_at }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No orders found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

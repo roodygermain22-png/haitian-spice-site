@@ -1,0 +1,40 @@
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b1710"/>
+      <stop offset="100%" stop-color="#4a2416"/>
+    </linearGradient>
+    <linearGradient id="jarGlass3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4a100" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#c1272d" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffcf5c" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffcf5c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#bg3)"/>
+  <circle cx="250" cy="230" r="230" fill="url(#glow3)"/>
+  <g opacity="0.5">
+    <circle cx="150" cy="120" r="4" fill="#f4a100"/>
+    <circle cx="330" cy="100" r="3" fill="#e8622f"/>
+    <circle cx="180" cy="90" r="2.5" fill="#f4a100"/>
+    <circle cx="300" cy="140" r="3.5" fill="#e8622f"/>
+  </g>
+  <!-- bottle shape (hot sauce style) -->
+  <rect x="222" y="95" width="56" height="40" rx="8" fill="#8a5a2b"/>
+  <path d="M205 135 h90 a8 8 0 0 1 8 8 v20 a20 20 0 0 1 -8 16 c-10 8 -14 18 -14 30 v190 a30 30 0 0 1 -30 30 h-2 a30 30 0 0 1 -30 -30 v-190 c0 -12 -4 -22 -14 -30 a20 20 0 0 1 -8 -16 v-20 a8 8 0 0 1 8 -8 z" fill="url(#jarGlass3)" stroke="#7a1a10" stroke-width="3"/>
+  <!-- label -->
+  <rect x="200" y="270" width="100" height="110" rx="8" fill="#fbf3e1"/>
+  <rect x="200" y="270" width="100" height="14" rx="4" fill="#c1272d"/>
+  <text x="250" y="308" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#2b1710" text-anchor="middle">CHANM</text>
+  <text x="250" y="328" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#2b1710" text-anchor="middle">CHANM</text>
+  <text x="250" y="350" font-family="Georgia, serif" font-size="14" fill="#5a3a1a" text-anchor="middle">LAKAY</text>
+  <text x="250" y="370" font-family="Arial, sans-serif" font-size="8" letter-spacing="2" fill="#8a5a2b" text-anchor="middle">HOT SAUCE</text>
+  <!-- pepper flecks -->
+  <g opacity="0.6">
+    <ellipse cx="235" cy="190" rx="8" ry="4" fill="#e8622f" transform="rotate(25 235 190)"/>
+    <ellipse cx="260" cy="210" rx="9" ry="4" fill="#8fd15a" transform="rotate(-20 260 210)"/>
+    <ellipse cx="245" cy="230" rx="7" ry="3.5" fill="#e8622f" transform="rotate(10 245 230)"/>
+  </g>
+</svg>

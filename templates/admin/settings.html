@@ -1,0 +1,81 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Settings — Admin{% endblock %}
+{% block admin_content %}
+
+<div class="admin-header">
+  <h1>Settings</h1>
+</div>
+
+<div class="admin-panel">
+  <h2>Payment Status</h2>
+  <div class="status-pills">
+    <span class="badge {{ 'badge-delivered' if stripe_configured else 'badge-cancelled' }}">
+      Card payments (Stripe): {{ 'Configured' if stripe_configured else 'Not configured' }}
+    </span>
+    <span class="badge {{ 'badge-delivered' if smtp_configured else 'badge-cancelled' }}">
+      Email notifications: {{ 'Configured' if smtp_configured else 'Not configured' }}
+    </span>
+    <span class="badge {{ 'badge-delivered' if sms_configured else 'badge-cancelled' }}">
+      SMS notifications (Twilio): {{ 'Configured' if sms_configured else 'Not configured' }}
+    </span>
+  </div>
+  <p class="muted">
+    Card payments, email, and SMS are enabled via environment variables (<code>STRIPE_SECRET_KEY</code>, <code>SMTP_HOST</code>, <code>TWILIO_ACCOUNT_SID</code>, etc.) in your <code>.env</code> file — see the README. They are never entered here, and never typed into chat, for security.
+  </p>
+</div>
+
+<div class="admin-panel">
+  <form method="post" class="admin-form">
+    <h2>Business Info</h2>
+    <label for="business_name">Business Name</label>
+    <input type="text" id="business_name" name="business_name" value="{{ settings.business_name }}">
+
+    <label for="tagline">Tagline</label>
+    <input type="text" id="tagline" name="tagline" value="{{ settings.tagline }}">
+
+    <label for="about_text">About Text</label>
+    <textarea id="about_text" name="about_text" rows="3">{{ settings.about_text }}</textarea>
+
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" name="phone" value="{{ settings.phone }}">
+
+    <label for="email">Contact Email</label>
+    <input type="email" id="email" name="email" value="{{ settings.email }}">
+
+    <label for="address">Address</label>
+    <input type="text" id="address" name="address" value="{{ settings.address }}">
+
+    <label for="instagram">Instagram URL</label>
+    <input type="text" id="instagram" name="instagram" value="{{ settings.instagram }}">
+
+    <label for="facebook">Facebook URL</label>
+    <input type="text" id="facebook" name="facebook" value="{{ settings.facebook }}">
+
+    <h2>Zelle Payment Info</h2>
+    <p class="muted">Shown to customers at checkout. This should be the Zelle email or phone already linked to your bank account.</p>
+    <label for="zelle_name">Name on Zelle</label>
+    <input type="text" id="zelle_name" name="zelle_name" value="{{ settings.zelle_name }}">
+
+    <label for="zelle_email">Zelle Email</label>
+    <input type="email" id="zelle_email" name="zelle_email" value="{{ settings.zelle_email }}">
+
+    <label for="zelle_phone">Zelle Phone</label>
+    <input type="text" id="zelle_phone" name="zelle_phone" value="{{ settings.zelle_phone }}">
+
+    <h2>Orders</h2>
+    <label for="currency_symbol">Currency Symbol</label>
+    <input type="text" id="currency_symbol" name="currency_symbol" value="{{ settings.currency_symbol }}">
+
+    <label for="delivery_days">Delivery Window (e.g. "3-5")</label>
+    <input type="text" id="delivery_days" name="delivery_days" value="{{ settings.delivery_days }}">
+
+    <label for="notify_admin_email">Notify this email on new orders</label>
+    <input type="email" id="notify_admin_email" name="notify_admin_email" value="{{ settings.notify_admin_email }}">
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save Settings</button>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
